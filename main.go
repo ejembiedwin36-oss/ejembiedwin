@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 )
 
 func main() {
@@ -14,6 +15,12 @@ func main() {
 	mux.HandleFunc("/contact", contactHandler)
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
-	log.Println("Portfolio running on http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", mux))
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	address := "0.0.0.0:" + port
+	log.Printf("Portfolio listening on port %s", port)
+	log.Fatal(http.ListenAndServe(address, mux))
 }
