@@ -66,7 +66,7 @@ a:focus-visible, .button:focus-visible {
 main { min-height: 70vh; }
 
 h1, h2, h3 { line-height: 1.2; letter-spacing: -0.035em; }
-h1 { max-width: 15ch; margin: 0.65rem 0 1.25rem; font-size: clamp(2.4rem, 6vw, 4.6rem); }
+h1 { max-width: 18ch; margin: 0.65rem 0 1.25rem; font-size: clamp(2.4rem, 6vw, 4.6rem); }
 h2 { margin: 0.3rem 0 0.8rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
 h3 { margin: 0.35rem 0 0.6rem; font-size: 1.2rem; }
 
@@ -134,6 +134,12 @@ h3 { margin: 0.35rem 0 0.6rem; font-size: 1.2rem; }
   border: 1px solid var(--line);
   border-radius: 0.9rem;
   background: var(--surface);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5ee;
+  box-shadow: 0 12px 28px rgb(23 32 51 / 7%);
 }
 .project-card p { color: var(--muted); }
 .project-card h2, .project-card h3 { margin-top: 0.25rem; }
@@ -145,10 +151,13 @@ h3 { margin: 0.35rem 0 0.6rem; font-size: 1.2rem; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.project-card a { font-weight: 700; }
+.project-card a { font-weight: 700; text-underline-offset: 4px; }
+.project-link-separator { margin: 0 0.35rem; color: var(--muted); }
 .section-action { margin: 1.5rem 0 0; }
 
 .split-section { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 3rem; }
+.skill-groups { display: grid; gap: 1.5rem; }
+.skill-group h3 { margin: 0 0 0.35rem; font-size: 1rem; letter-spacing: -0.01em; }
 .skill-list { list-style: none; margin: 0; padding: 0; }
 .skill-list li {
   display: flex;
@@ -158,16 +167,6 @@ h3 { margin: 0.35rem 0 0.6rem; font-size: 1.2rem; }
   border-bottom: 1px solid var(--line);
 }
 .skill-list span { color: var(--muted); text-align: right; }
-
-.experience-list { display: grid; gap: 1rem; }
-.experience-list article {
-  padding: 1.2rem 1.35rem;
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-  background: var(--surface);
-}
-.experience-list p { margin: 0 0 0.5rem; color: var(--muted); }
-.experience-list a { font-weight: 700; }
 
 .learning-section {
   margin-bottom: 2rem;
@@ -213,4 +212,9 @@ h3 { margin: 0.35rem 0 0.6rem; font-size: 1.2rem; }
   .skill-list li { align-items: flex-start; flex-direction: column; gap: 0.1rem; }
   .skill-list span { text-align: left; }
   .learning-section { padding: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project-card { transition: none; }
 }
