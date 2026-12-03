@@ -1,18 +1,47 @@
+
 {{define "content"}}
-<section class="page-intro">
-  <p class="eyebrow">Selected work and practice</p>
-  <h1>Projects</h1>
-  <p class="lead">These projects reflect what I've built, what I've contributed to with a team, and what I'm currently learning.</p>
+<section class="page-intro projects-intro">
+  <p class="eyebrow">MY WORK &amp; LEARNING</p>
+  <h1>Projects that turn <span>ideas into practice.</span></h1>
+  <p class="lead">
+    A collection of software I've built, team projects I've contributed to,
+    and practical experiments from my learning journey.
+  </p>
 </section>
-<ul class="projects project-list">
-  {{range .Projects}}
-  <li class="project project-card">
-    <p class="project-status">{{.Status}}</p>
-    <h2>{{.Name}}</h2>
-    <p>{{.Description}}</p>
-    <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
-  </li>
-  {{end}}
-</ul>
-<p class="more-work">You can also explore my <a href="https://github.com/ejembiedwin36-oss" target="_blank" rel="noopener noreferrer">GitHub profile</a>.</p>
+
+<section class="projects-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THE PORTFOLIO</p>
+      <h2>Selected projects</h2>
+    </div>
+    <p class="section-note">Building, learning, improving.</p>
+  </div>
+
+  <ul class="projects project-list">
+    {{range .Projects}}
+    <li class="project project-card">
+      <p class="project-status">{{.Status}}</p>
+      <h2>{{.Name}}</h2>
+      <p>{{.Description}}</p>
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">
+        Explore project <span aria-hidden="true">↗</span>
+      </a>
+    </li>
+    {{end}}
+  </ul>
+</section>
+
+<section class="projects-outro">
+  <p class="eyebrow">MORE ON GITHUB</p>
+  <h2>There's more to explore.</h2>
+  <p>
+    I'm continuously learning, building, and improving.
+    Visit my GitHub profile to follow the journey.
+  </p>
+  <a class="button" href="https://github.com/ejembiedwin36-oss"
+     target="_blank" rel="noopener noreferrer">
+    Visit my GitHub profile
+  </a>
+</section>
 {{end}}
