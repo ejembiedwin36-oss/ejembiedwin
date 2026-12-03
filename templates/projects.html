@@ -1,16 +1,18 @@
 {{define "content"}}
-<h1>Projects</h1>
-<ul class="projects">
+<section class="page-intro">
+  <p class="eyebrow">Selected work and practice</p>
+  <h1>Projects</h1>
+  <p class="lead">These projects reflect what I've built, what I've contributed to with a team, and what I'm currently learning.</p>
+</section>
+<ul class="projects project-list">
   {{range .Projects}}
-  <li class="project">
+  <li class="project project-card">
+    <p class="project-status">{{.Status}}</p>
     <h2>{{.Name}}</h2>
     <p>{{.Description}}</p>
-    <a href="{{.URL}}">View on GitHub</a>
+    <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
   </li>
   {{end}}
 </ul>
-
-<p class="more-work">
-  There's more on my profile: <a href="https://github.com/ejembiedwin36-oss">github.com/ejembiedwin36-oss</a>
-</p>
+<p class="more-work">You can also explore my <a href="https://github.com/ejembiedwin36-oss" target="_blank" rel="noopener noreferrer">GitHub profile</a>.</p>
 {{end}}

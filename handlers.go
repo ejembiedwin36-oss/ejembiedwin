@@ -2,14 +2,15 @@ package main
 
 import "net/http"
 
-// Project describes one card on the Projects page.
+// Project describes one project shown on the portfolio.
 type Project struct {
 	Name        string
 	Description string
 	URL         string
+	Status      string
 }
 
-// PageData is what every template receives.
+// PageData is the information passed to each page template.
 type PageData struct {
 	Title    string
 	Projects []Project
@@ -17,28 +18,50 @@ type PageData struct {
 
 var projects = []Project{
 	{
+		Name:        "Bible Arena",
+		Description: "A multilingual Bible reading and study application in active development, with Scripture reading, study tools, bookmarks, notes, and devotional features.",
+		URL:         "https://github.com/ejembiedwin36-oss/bible-arena",
+		Status:      "Active development",
+	},
+	{
+		Name:        "Mystery Island",
+		Description: "A Python terminal adventure game with five locations, energy management, inventory, item-based challenges, replay support, and automated tests.",
+		URL:         "https://github.com/ejembiedwin36-oss/mystery-island",
+		Status:      "Built with Python",
+	},
+	{
+		Name:        "CampusFlow Next",
+		Description: "Team project. Contributed as Engineer A to validation, data integrity, safe JSON storage, and follow-up note functionality.",
+		URL:         "https://github.com/ejembi45/Campusworkflow-next",
+		Status:      "Team contribution",
+	},
+	{
+		Name:        "PaddyCredit",
+		Description: "Team-built microloan platform. Contributed to repayment and borrower-support functionality, including repayment confirmation and verification work.",
+		URL:         "https://github.com/tayande/paddycredit",
+		Status:      "Team contribution",
+	},
+	{
 		Name:        "ASCII-Art-web",
-		Description: "A Go web app: type text, pick shadow, standard or thinkertoy, and get it back as ASCII art.",
+		Description: "A Go web application where users enter text, choose shadow, standard, or thinkertoy style, and generate ASCII art.",
 		URL:         "https://github.com/ejembiedwin36-oss/ASCII-Art-web",
+		Status:      "Built with Go",
 	},
 	{
 		Name:        "Go-Reload",
-		Description: "A modular Go text-processing engine: hex and binary conversion, case changes, a/an fixes, punctuation and quote formatting.",
+		Description: "A modular Go text-processing project with number conversion, case transformations, article correction, punctuation spacing, and quote formatting.",
 		URL:         "https://github.com/ejembiedwin36-oss/Go-Reload",
+		Status:      "Built with Go",
 	},
 	{
-		Name:        "ASCII-Art",
-		Description: "ASCII Art Generator takes a string as a command-line argument and outputs it as a graphic representation using ASCII characters. It supports three banner styles and handles special characters, numbers, spaces, and newlines.",
-		URL:         "https://github.com/ejembiedwin36-oss/ASCII-Art",
-	},
-	{
-		Name:        "the-codecrafters",
-		Description: ".Yeah the codecrafteers is mini-project where i learn and build CLI Calculator that work with terminal, and w3school is were i learn the basics for the project, then the base converter is is just basically how to convert numbers like converting Hexadecimal to binary and from binary to Decimal.",
-		URL:         "https://github.com/ejembiedwin36-oss/the-codecrafters",
+		Name:        "AI Engineering Journey",
+		Description: "A learning repository documenting my AI Engineering studies through notes, exercises, small experiments, and practice.",
+		URL:         "https://github.com/ejembiedwin36-oss/ai-engineering-journey",
+		Status:      "Learning in progress",
 	},
 }
 
-// 1. Home: the "/" route
+// Home shows a short introduction and five selected projects.
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.NotFound(w, r)
@@ -48,10 +71,13 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	renderPage(w, "home.html", PageData{Title: "Home"})
+	renderPage(w, "home.html", PageData{
+		Title:    "Home",
+		Projects: projects[:5],
+	})
 }
 
-// 2. About
+// About explains my background and current learning focus.
 func aboutHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
@@ -60,16 +86,19 @@ func aboutHandler(w http.ResponseWriter, r *http.Request) {
 	renderPage(w, "about.html", PageData{Title: "About"})
 }
 
-// 3. Projects
+// Projects lists the projects and team contributions in more detail.
 func projectsHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	renderPage(w, "projects.html", PageData{Title: "Projects", Projects: projects})
+	renderPage(w, "projects.html", PageData{
+		Title:    "Projects",
+		Projects: projects,
+	})
 }
 
-// 4. Contact
+// Contact shows the existing contact details.
 func contactHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
