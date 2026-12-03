@@ -26,44 +26,38 @@
       <h3>{{.Name}}</h3>
       <p>{{.Description}}</p>
       <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
+      {{if eq .Name "CampusFlow Next"}}
+      <span class="project-link-separator">·</span>
+      <a href="https://github.com/ejembi45/Campusworkflow-next/pull/3" target="_blank" rel="noopener noreferrer">See my merged contribution</a>
+      {{end}}
     </li>
     {{end}}
   </ul>
   <p class="section-action"><a class="text-link" href="/projects">View all projects →</a></p>
 </section>
 
-<section class="section split-section">
+<section class="section split-section skills-section">
   <div>
     <p class="eyebrow">What I'm learning</p>
     <h2>Skills in progress</h2>
     <p>I focus on building a strong foundation and improving through practical work.</p>
   </div>
-  <ul class="skill-list">
-    <li><strong>Python</strong><span>Learning and building projects</span></li>
-    <li><strong>Go</strong><span>Learning and building projects</span></li>
-    <li><strong>AI Engineering</strong><span>Developing practical knowledge</span></li>
-    <li><strong>JavaScript</strong><span>Planned learning</span></li>
-    <li><strong>Rust</strong><span>Planned learning</span></li>
-  </ul>
-</section>
-
-<section class="section split-section">
-  <div>
-    <p class="eyebrow">Working with others</p>
-    <h2>Team experience</h2>
-    <p>I've also contributed to collaborative software projects, working on defined parts of a shared codebase.</p>
-  </div>
-  <div class="experience-list">
-    <article>
-      <h3>CampusFlow Next</h3>
-      <p>Contributed as Engineer A, focusing on validation, data integrity, safe storage, and follow-up notes.</p>
-      <a href="https://github.com/ejembi45/Campusworkflow-next/pull/3" target="_blank" rel="noopener noreferrer">See my merged contribution</a>
-    </article>
-    <article>
-      <h3>PaddyCredit</h3>
-      <p>Contributed to repayment and borrower-support functionality as part of a team.</p>
-      <a href="https://github.com/tayande/paddycredit" target="_blank" rel="noopener noreferrer">View team project</a>
-    </article>
+  <div class="skill-groups">
+    <div class="skill-group">
+      <h3>Currently developing</h3>
+      <ul class="skill-list">
+        <li><strong>Python</strong><span>Learning and building projects</span></li>
+        <li><strong>Go</strong><span>Learning and building projects</span></li>
+        <li><strong>AI Engineering</strong><span>Developing practical knowledge</span></li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Planned learning</h3>
+      <ul class="skill-list">
+        <li><strong>JavaScript</strong><span>Planned</span></li>
+        <li><strong>Rust</strong><span>Planned</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
